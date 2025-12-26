@@ -1,6 +1,6 @@
 * {
-    padding: 0;
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
     list-style: none;
     list-style-type: none;
@@ -10,101 +10,111 @@ a {
     text-decoration: none;
 }
 
-body {
-    background: #3a3a3a;
+body,
+html {
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow-x: hidden;
+    color: #e6f7ff;
 }
 
-.center {
-    position: absolute;
-    top: 50%;
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+.logo {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 10;
+}
+.logo span {
+    font-size: clamp(4rem, 10vw, 9rem);
+    letter-spacing: 0.4em;
+    color: #d1f9f9;
+    text-shadow: 0 0 20px #00ffff66, 0 0 60px #00ffff44;
+    animation: logoFloat 6s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0% {
+        transform: translateY(0);
+        opacity: 0.85;
+    }
+    50% {
+        transform: translateY(-20px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 0.85;
+    }
+}
+
+.menu {
+    position: fixed;
+    top: 20px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    animation: fly 2s linear infinite;
-}
-
-.box1 {
-    background: #ff6540;
-    color: #fff;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
     padding: 10px 30px;
-    text-transform: uppercase;
-    font-size: 3em;
-    transform-style: preserve-3d;
-    transform-origin: left;
-    transform: perspective(1000px) rotateY(25deg) translate(70px, 5px);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+.menu ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+.menu ul li a {
+    text-decoration: none;
+    color: #e6f7ff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.menu ul li a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff77;
 }
 
-.box1::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -50px;
-    width: 50px;
-    height: 100%;
-    background: #d24c2c;
-    transform-style: preserve-3d;
-    transform-origin: right;
-    transform: perspective(1000px) rotateY(-80deg);
+.sidebar {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+}
+.sidebar a {
+    color: #e6f7ff;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+.sidebar a:hover {
+    color: #00ffff;
+    transform: scale(1.2);
 }
 
-.box2 {
-    background: #57bd57;
-    color: #fff;
-    padding: 10px 30px;
-    text-transform: uppercase;
-    font-size: 3em;
-    transform-style: preserve-3d;
-    transform-origin: left;
-    transform: perspective(1000px) rotateY(-25deg);
-}
-
-.box2::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -50px;
-    width: 50px;
-    height: 100%;
-    background: #358635;
-    transform-style: preserve-3d;
-    transform-origin: right;
-    transform: perspective(1000px) rotateY(-25deg);
-}
-
-.box2::after {
-    content: "";
-    position: absolute;
-    top: 0;
+footer {
+    position: fixed;
+    bottom: 0;
     left: 0;
     width: 100%;
-    height: 100px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.2);
-    transform-style: preserve-3d;
-    transform-origin: right;
-    transform: perspective(1000px) rotateX(75deg);
-    animation: fly2 2s linear infinite;
-}
-
-@keyframes fly {
-    0% {
-        transform: translate(-50%, -50%);
-    }
-    50% {
-        transform: translate(-50%, -30%);
-    }
-    100% {
-        transform: translate(-50%, -50%);
-    }
-}
-
-@keyframes fly2 {
-    0% {
-        transform: perspective(1000px) rotateX(75deg) scaleX(1);
-    }
-    50% {
-        transform: translateX(18px) perspective(1000px) rotateX(75deg) scaleX(1.2);
-    }
-    100% {
-        transform: perspective(1000px) rotateX(75deg) scaleX(1);
-    }
+    text-align: center;
+    padding: 10px;
+    color: #e6f7ff88;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+    z-index: 10;
 }

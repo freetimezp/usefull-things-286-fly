@@ -1,0 +1,17 @@
+vertexShader: `
+        varying vec3 vPos;
+        void main() {
+            vPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
+        }
+    `,
+    fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        varying vec3 vPos;
+
+        void main() {
+            float pulse = sin(vPos.y * 4. + uTime * 2.) * .5 + .5;
+            gl_FragColor = vec4(uColor + pulse * .35, 1.);
+        }
+    `,
